@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Frontend con Docker</title>
+</head>
+<body>
+  <h1>Frontend conectado al Backend 🚀</h1>
+  <button id="btn">Obtener mensaje del backend</button>
+  <p id="mensaje"></p>
+
+  <script>
+    document.getElementById('btn').addEventListener('click', async () => {
+      const res = await fetch('http://localhost:3000/api');
+      const data = await res.json();
+      document.getElementById('mensaje').innerText = data.message;
+    });
+  </script>
+</body>
+</html>
